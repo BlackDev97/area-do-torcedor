@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Torcedor</title>
+    <style>
+        /* ---------------------- RESET ---------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://wallpapercave.com/wp/wp2296152.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding-top: 80px; /* Espaço para menu fixo */
+        }
+
+        /* ---------------------- MENU FIXO ---------------------- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* ---------------------- HEADER ---------------------- */
+        header {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.8);
+            text-shadow: 1px 1px 3px black;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+        }
+
+        /* ---------------------- SEÇÕES ---------------------- */
+        section {
+            scroll-margin-top: 90px;
+        }
+
+        .news {
+            padding: 50px 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .news h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 3px black;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background-color: rgba(30, 30, 30, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+            transition: transform 0.3s, box-shadow 0.3s, opacity 0.6s, transform 0.6s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .news-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .news-card h3 {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .news-card p {
+            text-align: center;
+            padding: 8px;
+        }
+
+        .news-img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .proximos-jogos {
+            padding: 50px 20px;
+            background-color: rgba(0, 0, 0, 0.75);
+        }
+
+        .proximos-jogos h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px black;
+        }
+
+        .proximos-jogos ul {
+            list-style: none;
+            text-align: center;
+            padding: 0;
+        }
+
+        .proximos-jogos li {
+            margin: 12px auto;
+            padding: 15px;
+            max-width: 300px;
+            background-color: rgba(40, 40, 40, 0.9);
+            border-radius: 12px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.9);
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+            font-size: 0.95rem;
+            text-shadow: 1px 1px 3px black;
+        }
+
+        /* ---------------------- RESPONSIVO ---------------------- */
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+                max-width: 90%;
+            }
+
+            .news-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .news-card p,
+            .proximos-jogos li {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#news">Últimas Notícias</a>
+        <a href="#proximos-jogos">Próximos Jogos</a>
+    </nav>
+
+    <header>
+        <h1>Bem-vindo, Vascaíno!</h1>
+        <p><strong>Aqui você encontrará todas as notícias de primeira mão sobre o Vasco.</strong></p>
+    </header>
+
+    <main>
+        <section class="news" id="news">
+            <h2>Últimas Notícias</h2>
+            <div class="news-grid">
+                <!-- Venda da SAF -->
+                <article class="news-card">
+                    <h3>Venda histórica da SAF do Vasco</h3>
+                    <img src="https://einvestidor.estadao.com.br/wp-content/uploads/2024/03/dinheiro-290120240115jpeg-310120242101_190320244429.webp" alt="Venda da SAF" class="news-img">
+                    <p>Vasco fecha venda da SAF a investidor alemão por 2,8 B de R$. Foi a venda mais cara da história do futebol.</p>
+                </article>
+
+                <!-- Vasco vence clássico -->
+                <article class="news-card">
+                    <h3>Vasco vence o clássico</h3>
+                    <img src="https://static.gazetaesportiva.com/uploads/imagem/2023/02/27/52716580123_25d5bb078d_h-1024x683.jpg" alt="Vasco vence clássico" class="news-img">
+                    <p>Em um jogo emocionante, o Vasco conquistou uma vitória importante contra o rival. Gol marcado aos 85 minutos por Philippe Coutinho.</p>
+                </article>
+
+                <!-- Jogador destaque -->
+                <article class="news-card">
+                    <h3>Jogador destaque da semana</h3>
+                    <img src="https://media.supervasco.com/photo/2024/07/philippe-coutinho_fNQ6v1A.jpg" alt="Philippe Coutinho" class="news-img">
+                    <p>O atacante brilhou com dois gols e uma assistência na última partida.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="proximos-jogos" id="proximos-jogos">
+            <h2>Próximos Jogos</h2>
+            <ul>
+                <li>Vasco x Flamengo - 15/10/2025</li>
+                <li>Vasco x Botafogo - 22/10/2025</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Projeto Torcedor. Todos os direitos reservados e feito por Lucas Caique.</p>
+    </footer>
+
+    <script>
+        const newsCards = document.querySelectorAll('.news-card');
+
+        function showNewsCards() {
+            const triggerBottom = window.innerHeight * 0.85;
+            newsCards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if (cardTop < triggerBottom) {
+                    card.classList.add('show');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', showNewsCards);
+        window.addEventListener('load', showNewsCards);
+    </script>
+</body>
+
+</html>
